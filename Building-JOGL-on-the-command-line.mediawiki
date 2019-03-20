@@ -2,31 +2,41 @@
 
 To build JOGL on the command line, we'll need to install prerequisites like Ant, pull the code from a Git repository, and run the Ant build scripts.
 
-Note: A static html version exists in the JOGL project ''doc'' folder, [{{SERVER}}/jogl/doc/HowToBuild.html see].
+Note: this version of the instructions is to build with Java 11. Original instructions for Java 8 are at https://web.archive.org/web/20180713053225/http://jogamp.org/wiki/index.php/Building_JOGL_on_the_command_line.
 
 = Supported platforms =
 
-Currently we support building JOGL on Linux (x86 32- and 64-bit), Windows XP/Vista/7 (32- and 64-bit) and Mac OS X (x86 32- and 64-bit). Additional platforms like Solaris/OpenSolaris, FreeBSD and HP/UX are handled by the build system, but are not officially supported.
+Currently we support building JOGL on Linux (x86 32- and 64-bit), Windows XP/Vista/7 (32- and 64-bit) and Mac OS X (64-bit only).
 
 = Install a JDK =
 
-The first thing we need is a Java Development Kit (JDK). JOGL will work with [http://openjdk.java.net/ OpenJDK] and [http://icedtea.classpath.org/ IcedTea], but here we use Oracle's and Apple's JDKs as examples.
+The first thing we need is a Java Development Kit (JDK). Here we use Oracle's JDK as an example.
 
 * Check if you have a JDK
-** You must use a JDK, not a JRE, because Ant needs <tt>bin/javac</tt>, which doesn't come in the JRE. On Windows and Linux, Ant also needs <tt>lib/tools.jar</tt>, which doesn't come in the JRE.
-** On Windows and Linux, if you've got some kind of Java installed, but you're not sure whether it's a JDK or a Java Runtime Environment (JRE), look inside the directory. If it's got a <tt>jre</tt> subdirectory inside, it's a JDK. A JRE contains only <tt>bin</tt> and <tt>lib</tt> directories.
-** On Mac OS X, Apple's JDK 6 may be included with the operating system, depending on what version you're running. It would be at <tt>/System/Library/Java/JavaVirtualMachines/1.6.0.jdk</tt>. If you want to use Java 7, you'll need to install that yourself (see below).
+** You must use a JDK, not a JRE, because Ant needs <tt>bin/javac</tt>, which doesn't come in the JRE.
+** On Windows and Linux, if you've got some kind of Java installed, but you're not sure whether it's a JDK or a Java Runtime Environment (JRE), look inside the <tt>bin</tt> directory. If it contains <tt>javac</tt>, it's a JDK.
 * Get a JDK if needed
-** On Windows and Linux, download the JDK from at http://www.oracle.com/technetwork/java/javase/downloads/index.html. Make sure you get Java SE 6 update 24 or later. You can install the JDK wherever you like.
-** On Mac OS X, for Java 7 and later, you can download it from http://www.oracle.com/technetwork/java/javase/downloads/index.html just like on Windows and Linux. If you're using Apple's JDK 6, click "Apple menu > Software update..." to update Apple's JDK.
+** On Windows and Linux, download the JDK from at https://www.oracle.com/technetwork/java/javase/downloads. Make sure you get Java SE 11 or later. You can install the JDK wherever, but here's what I do:
+** Windows: download jdk-11.0.1_windows-x64_bin.exe
+*** execute installer, install to C:\Program Files\Java\jdk-11.0.1\
+*** add C:\Program Files\Java\jdk-11.0.1\bin to PATH
+*** set JAVA_HOME to C:\Program Files\Java\jdk-11.0.1
+** Ubuntu: download jdk-11.0.2_linux-x64_bin.tar.gz
+*** tar xzf jdk-11.0.2_linux-x64_bin.tar.gz, mv jdk-11.0.2 ../Programs
+*** in .bashrc
+*** PATH=$PATH:~/Programs/jdk-11.0.2/bin
+*** export JAVA_HOME=~/Programs/jdk-11.0.2
+** MacOS: download jdk-11.0.2_osx-x64_bin.tar.gz
+*** tar xzf jdk-11.0.2_osx-x64_bin.tar.gz
+*** sudo mv ~/Downloads/jdk-11.0.2.jdk /Library/Java/JavaVirtualMachines
 * Add the JDK's <tt>bin</tt> directory to your path.
 ** On Windows, append <tt>;your JDK\bin</tt> to your Path environment variable.
 ** On Linux, append <tt>:your JDK/bin</tt> to your PATH environment variable.
-** On Mac OS X, prepend <tt>/Library/Java/JavaVirtualMachines/jdk1.7.x_x.jdk/Contents/Home/bin:</tt> (or <tt>/System/Library/Java/JavaVirtualMachines/1.6.0.jdk/Contents/Home/bin:</tt> for Apple's JDK 6) to your PATH environment variable.
+** On Mac OS X, prepend <tt>/Library/Java/JavaVirtualMachines/jdk-11.0.2.jdk/Contents/Home/bin:</tt> to your PATH environment variable.
 * Set the <tt>JAVA_HOME</tt> environment variable
 ** On Windows and Linux, set the <tt>JAVA_HOME</tt> environment variable to your JDK path.
-** On Mac OS X, set <tt>JAVA_HOME</tt> to <tt>/Library/Java/JavaVirtualMachines/jdk1.7.x_x.jdk/Contents/Home</tt> (or <tt>/System/Library/Java/JavaVirtualMachines/1.6.0.jdk/Contents/Home</tt> for Apple's JDK 6).
-* Test your JDK by opening a shell and typing <tt>java -version</tt> and <tt>javac -version</tt>
+** On Mac OS X, set <tt>JAVA_HOME</tt> to <tt>/Library/Java/JavaVirtualMachines/jdk-11.0.2.jdk/Contents/Home</tt>.
+* Test your JDK by opening a shell and typing <tt>java --version</tt> and <tt>javac --version</tt>
 
 If you're using an existing JDK instead of installing a new one, make sure you don't have any JOGL or ANTLR JARs in its extension directory. This can cause strange build or runtime problems.
 * On Windows and Linux, delete any JOGL or ANTLR JARs from <tt>jre/lib/ext</tt>
@@ -36,7 +46,7 @@ If you're using an existing JDK instead of installing a new one, make sure you d
 
 If you don't already have Ant installed, or your version is older than 1.8, you'll need to install a new version of Ant.
 
-* Download Ant 1.8 or later from http://ant.apache.org/bindownload.cgi.
+* Download Ant 1.10 or later from http://ant.apache.org/bindownload.cgi.
 ** For example, download the file apache-ant-1.8.2-bin.zip and unzip it to your desired installation directory.
 * Set your <tt>ANT_HOME</tt> environment variable to the new installation directory.
 * Add Ant executables to your path
