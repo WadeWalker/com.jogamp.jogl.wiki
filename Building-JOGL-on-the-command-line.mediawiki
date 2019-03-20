@@ -3,10 +3,11 @@
 To build JOGL on the command line, we'll need to install prerequisites like Ant, pull the code from a Git repository, and run the Ant build scripts.
 
 Note: this version of the instructions is to build with Java 11. Original instructions for Java 8 are at https://web.archive.org/web/20180713053225/http://jogamp.org/wiki/index.php/Building_JOGL_on_the_command_line.
+Note 2: these instructions haven't yet been completely checked for accuracy. Contact me if you find any mistakes.
 
 = Supported platforms =
 
-Currently we support building JOGL on Linux (x86 32- and 64-bit), Windows XP/Vista/7 (32- and 64-bit) and Mac OS X (64-bit only).
+Currently we support building JOGL on Linux (64-bit), Windows 10 (64-bit) and Mac OS X (64-bit).
 
 = Install a JDK =
 
@@ -44,7 +45,7 @@ If you're using an existing JDK instead of installing a new one, make sure you d
 
 = Install Ant =
 
-If you don't already have Ant installed, or your version is older than 1.8, you'll need to install a new version of Ant.
+If you don't already have Ant installed, or your version is older than 1.10, you'll need to install a new version of Ant.
 
 * Download Ant 1.10 or later from http://ant.apache.org/bindownload.cgi.
 ** For example, download the file apache-ant-1.10.5-bin.zip and unzip it to your desired installation directory.
@@ -66,18 +67,15 @@ Unset the CLASSPATH environment variable if it exists. Having this set with rand
 
 = Install Git =
 
-The JOGL project uses Git for source code management and collaboration. If you don't already have it, you'll need to install Git 1.6.0 or later.
+The JOGL project uses Git for source code management and collaboration. If you don't already have it, you'll need to install Git 2.17 or later.
 
 * On Windows
 ** Go to https://git-scm.com/download/win
 ** Double-click installer, install to C:\Program Files\Git
 * On Linux
-** sudo apt install git
+** sudo apt-get install git
 * On Mac OS X
-** Go to http://code.google.com/p/git-osx-installer/downloads/list.
-** Click the download link for an installer (for example <tt>git-1.7.7-intel-universal-snow-leopard.dmg</tt>). Once it's downloaded, click "Downloads > git-1.7.7-intel-universal-snow-leopard.dmg" to open it.
-** Double-click the icon for <tt>git-1.7.7-intel-universal-snow-leopard.pkg</tt> and follow the instructions to install it.
-** Prepend <tt>/usr/local/git/bin:</tt> to your PATH environment variable.
+** Git should come with the Xcode tools; see below.
 * Test your Git installation by opening a new shell and typing <tt>git --version</tt>
 
 = Install MinGW (Windows only) =
