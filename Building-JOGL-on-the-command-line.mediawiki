@@ -47,7 +47,7 @@ If you're using an existing JDK instead of installing a new one, make sure you d
 If you don't already have Ant installed, or your version is older than 1.8, you'll need to install a new version of Ant.
 
 * Download Ant 1.10 or later from http://ant.apache.org/bindownload.cgi.
-** For example, download the file apache-ant-1.8.2-bin.zip and unzip it to your desired installation directory.
+** For example, download the file apache-ant-1.10.5-bin.zip and unzip it to your desired installation directory.
 * Set your <tt>ANT_HOME</tt> environment variable to the new installation directory.
 * Add Ant executables to your path
 ** On Windows, append <tt>;your Ant dir\bin</tt> to your Path environment variable.
@@ -69,11 +69,10 @@ Unset the CLASSPATH environment variable if it exists. Having this set with rand
 The JOGL project uses Git for source code management and collaboration. If you don't already have it, you'll need to install Git 1.6.0 or later.
 
 * On Windows
-** Go to http://code.google.com/p/msysgit/downloads/list.
-** Click the download link for an installer (for example <tt>Git-1.7.7.1-preview20111027.exe</tt>), then run it.
-** Choose "Run Git from the Windows Command Prompt" during the install process.
-* On Linux and Solaris
-** Download in your preferred format from http://git-scm.com/download.
+** Go to https://git-scm.com/download/win
+** Double-click installer, install to C:\Program Files\Git
+* On Linux
+** sudo apt install git
 * On Mac OS X
 ** Go to http://code.google.com/p/git-osx-installer/downloads/list.
 ** Click the download link for an installer (for example <tt>git-1.7.7-intel-universal-snow-leopard.dmg</tt>). Once it's downloaded, click "Downloads > git-1.7.7-intel-universal-snow-leopard.dmg" to open it.
@@ -81,74 +80,61 @@ The JOGL project uses Git for source code management and collaboration. If you d
 ** Prepend <tt>/usr/local/git/bin:</tt> to your PATH environment variable.
 * Test your Git installation by opening a new shell and typing <tt>git --version</tt>
 
-= Install MinGW (''Windows'' only) =
+= Install MinGW (Windows only) =
 
 For the JOGL build scripts to run on Windows, you'll need Minimalist GNU for Windows (MinGW) so you can use the GCC compiler.
 
-We have to use MinGW64 not just for the 64bit build, but for the 32bit build as well.
-Homepage is http://mingw-w64.sourceforge.net.
-
-MinGW64 is deployed in different configurations, the following lists
-the version we use:
-* version: 4.8.1
-* threading: win32
-* exceptions: SJLJ
-* revision: 5
-
-== ''Windows'' /x86 (32 bit) ==
-* Manual Installation
-** Download from http://sourceforge.net/projects/mingwbuilds/files/host-windows/releases/, i.e. 
-        http://sourceforge.net/projects/mingwbuilds/files/host-windows/releases/4.8.1/32-bit/threads-win32/sjlj/
-** Unzip using 7zip into <tt> C:\ </tt> and rename folder <tt>C:\MinGW32</tt> to <tt>C:\MinGW</tt>
-* UI Installation
-** Download the installer http://sourceforge.net/projects/mingwbuilds/files/mingw-builds-install/mingw-builds-install.exe/download
-** Chose options as described above plus ''host x32'' for 32bit host
-** Install ..
-** Copy the including <tt> MinGW32 </tt> folder to become <tt> C:\MinGW</tt>
-* Append <tt>;C:\MinGW\bin</tt> to the end of your Path environment variable.
-
-== ''Windows'' /x86_64 (64 bit) ==
-* Manual Installation
-** Download from http://sourceforge.net/projects/mingwbuilds/files/host-windows/releases/, i.e. 
-        http://sourceforge.net/projects/mingwbuilds/files/host-windows/releases/4.8.1/64-bit/threads-win32/sjlj/
-** Unzip using 7zip into <tt> C:\ </tt>, new folder should be named <tt>C:\MinGW64</tt>
-* UI Installation
-** Download the installer http://sourceforge.net/projects/mingwbuilds/files/mingw-builds-install/mingw-builds-install.exe/download
-** Chose options as described above plus ''host x64'' for 32bit host
-** Install ..
-** Copy the including <tt> MinGW64 </tt> folder to become <tt>C:\MinGW64</tt>
-* Append <tt>;C:\MinGW64\bin</tt> to the end of your Path environment variable.
+* Get MSYS2 (file msys2-x86_64-20180531.exe) from https://www.msys2.org/
+* double-click, install to C:\msys64
+* run C:\msys64\msys2.exe, type "pacman -Syu", close window when it's done
+* run C:\msys64\msys2.exe again, type "pacman -Su"
+* run C:\msys64\msys2.exe again
+* pacman -S mingw-w64-x86_64-binutils mingw-w64-x86_64-crt-git mingw-w64-x86_64-gcc mingw-w64-x86_64-gcc-libs mingw-w64-x86_64-gdb mingw-w64-x86_64-headers-git mingw-w64-x86_64-libmangle-git  mingw-w64-x86_64-libwinpthread-git mingw-w64-x86_64-make mingw-w64-x86_64-pkg-config mingw-w64-x86_64-tools-git mingw-w64-x86_64-winpthreads-git mingw-w64-x86_64-winstorecompat-git make
+* add C:\msys64\usr\bin and C:\msys64\mingw64\bin to PATH
 
 Now you may test your MinGW installation by opening a new shell and typing <tt>gcc --version</tt>
 
-= Check and install developer packages (Linux and Solaris only) =
+= Check and install developer packages (Linux only) =
 
-Depending on your Linux or Solaris flavor and version, you may need to install some developer packages to build JOGL. See the [[Required developer packages|list of developer packages for each operating system distribution]] to check if you're missing one.
+Depending on your Linux flavor and version, you may need to install some developer packages to build JOGL. For example, on Ubuntu you can install them all with:
+* sudo apt-get install gcc libgl1-mesa-dev libglu1-mesa-dev xorg-dev libice-dev libsm-dev libx11-dev libxext-dev libxxf86vm-dev libxinerama-dev libxrandr-dev libxrender-dev libxcursor-dev libudev-dev
 
 = Install Xcode (Mac OS X only) =
 
-The easiest way to set up GCC on Mac OS X is to install Xcode 4. It's a cheap download from the Mac App Store. Once you've installed it, open a new shell and type <tt>gcc --version</tt> to make sure GCC is available.
+The easiest way to set up GCC on Mac OS X is to install the Xcode command line tools.
+* xcode-select --install
+
+Once you've installed it, open a new shell and type <tt>gcc --version</tt> to make sure GCC is available.
 
 = Pull the JOGL source code from GitHub or JogAmp =
 
-You'll need to get the source code for two projects, gluegen and jogl. The simple way to get it is by cloning the canonical repository.
+Open a shell and cd to where you want the code to go.
+* git clone --recurse-submodules https://github.com/WadeWalker/gluegen.git
+* git clone --recurse-submodules https://github.com/WadeWalker/joal.git
+* git clone --recurse-submodules https://github.com/WadeWalker/jogl.git
 
-* Open a shell and cd to where you want the code to go.
-* Type <tt>git clone --recurse-submodules git://github.com/sgothel/gluegen.git gluegen</tt> and wait for the code to download.
-* Type <tt>git clone --recurse-submodules git://github.com/sgothel/jogl.git jogl</tt> and wait for the code to download.
+Check out the branch that will build with Java 11
+* cd gluegen
+* git checkout -t origin/java-11-fixes
+* cd ../jogl
+* git checkout -t origin/java-11-fixes
+* cd ../joal
+* git checkout -t origin/java-11-fixes
+* cd ..
 
-If you wish, you can clone from <tt>git://jogamp.com/srv/scm</tt> instead of <tt>git://github.com/sgothel</tt>. The contents of the two repositories should be the same.
+If you're going to be contributing fixes or doing development, you'll need to check out from your own GitHub account after forking, instead of cloning like this.
 
-If you're going to be contributing fixes or doing development, you'll need to check out from your own GitHub account. The instructions at [[Contributing a new feature or fix|"Contributing a new feature or fix"]] explain how to do that.
-
-After this is done, you should see a <tt>gluegen</tt> and a <tt>jogl</tt> directory side by side in your working directory. They need to be together like this or the build won't work properly.
+After this is done, you should see <tt>gluegen</tt>, <tt>joal</tt> and <tt>jogl</tt> side by side in your working directory. They need to be together like this or the build won't work properly.
 
 = Build JOGL =
 
-You actually have to build gluegen first, then jogl.
+You actually have to build gluegen, then joal, then jogl.
 
 * Build gluegen
 ** cd to <tt>gluegen/make</tt>
+** Type <tt>ant clean</tt>
+** Type <tt>ant</tt>
+** cd to <tt>joal/make</tt>
 ** Type <tt>ant clean</tt>
 ** Type <tt>ant</tt>
 * Build jogl
@@ -156,10 +142,9 @@ You actually have to build gluegen first, then jogl.
 ** Type <tt>ant clean</tt>
 ** Type <tt>ant</tt>
 
-
 During the build, ANTLR produces lots of warnings about the C grammar and our modifications to some of the signatures of the productions. The C grammar warnings have been documented by the author of the grammar as having been investigated completely and harmless, and the warnings about our modifications are also harmless.
 
-= Test the JOGL build =
+= Test the JOGL build (optional) =
 
 Before runing the tests, make sure the Z-Zip file archiver is installed.
 * If you don't have it, download the latest version from http://www.7-zip.org/ and install it.
@@ -188,12 +173,10 @@ The first line puts debugging information in the class files so you can step thr
 
 WARNING: Make sure there are no trailing spaces on the property lines in this file, or they may have no effect. This seems to be due to the way Ant reads these files.
 
-= Try the experimental nvidia Cg toolkit binding (optional) =
-
-If you want to try the experimental binding to nvidia's Cg shader language, first download the [http://developer.nvidia.com/object/cg_download.html Cg toolkit] for your platform. Then, when you build the jogl project, add the <tt>-Djogl.cg=1</tt> option to the ant command line. The Cg binding has been tested on Windows, Linux, and Mac OS X.
 
 = Acknowledgements =
 
-* Original JOGL build instructions by Christopher Kline and Kenneth Russell, June 2003 (revised November 2006).
-* Revised by Sven Gothel and Michael Bien, May 2010.
+* Revised for Java 11 by Wade Walker, March 2019
 * Revised by Wade Walker, January-March 2011.
+* Revised by Sven Gothel and Michael Bien, May 2010.
+* Original JOGL build instructions by Christopher Kline and Kenneth Russell, June 2003 (revised November 2006).
